@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { demoActivo, DEMO_USER, DEMO_PASS } from "./demo";
 
 export const COOKIE = "rs_session";
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 días
@@ -44,10 +45,10 @@ export async function cerrarSesion() { (await cookies()).delete(COOKIE); }
 
 export function credencialesValidas(user: string, pass: string) {
   const u = process.env.ADMIN_USER, p = process.env.ADMIN_PASSWORD;
-  if (!u || !p) return false;
   const eq = (x: string, y: string) => {
     const a = Buffer.from(x), b = Buffer.from(y);
     return a.length === b.length && timingSafeEqual(a, b);
   };
-  return eq(user, u) && eq(pass, p);
+  if (demoActivo() && eq(user, DEMO_USER) && eq(pass, DEMO_PASS)) return true;
+  return !!u && !!p && eq(user, u) && eq(pass, p);
 }

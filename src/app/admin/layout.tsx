@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { usuarioActual } from "@/lib/session";
+import { demoActivo } from "@/lib/demo";
 import { salir } from "../login/actions";
 
 export const metadata = { title: "Panel | RecordShow", robots: { index: false } };
@@ -18,7 +19,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </nav>
         <form action={salir}><button className="btn btn-ghost">Salir</button></form>
       </header>
-      <main className="admin-main">{children}</main>
+      <main className="admin-main">
+        {demoActivo() && <p className="aviso">Modo demo: clientes y anuncios de Facebook son datos de ejemplo.</p>}{children}</main>
     </div>
   );
 }

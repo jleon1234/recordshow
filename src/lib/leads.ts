@@ -2,6 +2,7 @@ import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { demoActivo, DEMO_LEADS } from "./demo";
 
 export type Estado = "nuevo" | "contactado" | "cotizado" | "cerrado" | "perdido";
 export const ESTADOS: Estado[] = ["nuevo", "contactado", "cotizado", "cerrado", "perdido"];
@@ -15,7 +16,12 @@ export type Lead = {
 const ARCHIVO = path.join(process.env.DATA_DIR || path.join(process.cwd(), "data"), "leads.json");
 
 export async function listarLeads(): Promise<Lead[]> {
-  try { return JSON.parse(await fs.readFile(ARCHIVO, "utf8")); } catch { return []; }
+  try { return JSON.parse(await fs.readFile(ARCHIVO, "utf8")); }
+  catch {
+    if (!demoActivo()) return [];
+    await guardar(DEMO_LEADS); // primera vez en modo demo: siembra clientes de ejemplo
+    return [...DEMO_LEADS];
+  }
 }
 async function guardar(l: Lead[]) {
   await fs.mkdir(path.dirname(ARCHIVO), { recursive: true });
