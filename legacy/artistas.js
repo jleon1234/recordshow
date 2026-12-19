@@ -5,7 +5,7 @@
 
 const CONFIG = {
   agencia: "RecordShow",
-  whatsapp: "593900000000", // ← CAMBIAR: número con código de país, sin + ni espacios
+  whatsapp: "593994386841", // ← CAMBIAR: número con código de país, sin + ni espacios
   moneda: "$",
 };
 

@@ -176,7 +176,7 @@ def responder(numero, mensaje, usar_api=None):
 def consola():
     print("RecordShow bot (consola). /reset reinicia, /salir termina.")
     print("Modo:", "API " + MODELO if _hay_credenciales() else "SIMULADO (sin ANTHROPIC_API_KEY)")
-    numero = "593000000000"
+    numero = "593994386841"
     while True:
         try:
             m = input("\nTú: ").strip()
