@@ -9,6 +9,7 @@ export default function Navbar() {
         <a href="#como">Cómo contratar</a>
         <a href="#cotizar">Cotizar</a>
       </nav>
+      <a href="/login" className="nav-login">Ingresar</a>
       <a href="#cotizar" className="btn btn-primary nav-cta">Cotiza</a>
     </header>
   );

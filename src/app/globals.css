@@ -187,3 +187,7 @@ code { background: #ffffff15; padding: 2px 6px; border-radius: 6px; }
   .fila { flex-direction: column; }
   .acciones .btn, .acciones select { flex: 1; }
 }
+
+.nav-login { font-size: 14px; color: var(--muted); border: 1px solid #ffffff30; padding: 8px 16px; border-radius: 999px; }
+.nav-login:hover { color: var(--text); border-color: #ffffff70; }
+@media (max-width: 640px) { .nav-login { margin-left: auto; padding: 7px 14px; font-size: 13px; } .nav-login + .nav-cta { margin-left: 0; } }
