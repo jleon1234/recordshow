@@ -1,16 +1,16 @@
-import { campanas, metaConfigurado, resumenCuenta } from "@/lib/meta";
-import { listarLeads } from "@/lib/leads";
+import { campanas, resumenCuenta, usarEjemplo } from "@/lib/meta";
+import { leadsParaPanel } from "@/lib/leads";
 import { alternarCampana } from "./actions";
 
 const n = (v: number) => v.toLocaleString("es-EC");
 const usd = (v: number) => "$" + v.toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default async function Resumen() {
-  const leads = await listarLeads();
+  const { leads } = await leadsParaPanel();
   let meta: Awaited<ReturnType<typeof resumenCuenta>> | null = null;
   let lista: Awaited<ReturnType<typeof campanas>> = [];
   let error = "";
-  if (metaConfigurado()) {
+  {
     try { [meta, lista] = await Promise.all([resumenCuenta(), campanas()]); }
     catch (e) { error = e instanceof Error ? e.message : "Error con Meta"; }
   }
@@ -29,10 +29,8 @@ export default async function Resumen() {
       </div>
 
       <h2 className="section-title">Publicidad en Facebook / Instagram</h2>
-      {!metaConfigurado() && (
-        <div className="aviso">
-          <p><b>Meta Ads aún no está conectado.</b> Agrega en Render las variables <code>META_ACCESS_TOKEN</code> y <code>META_AD_ACCOUNT_ID</code> y aquí aparecerán tus campañas y métricas.</p>
-        </div>
+      {usarEjemplo() && (
+        <p className="aviso"><b>Anuncios de ejemplo.</b> Así se verán tus campañas de Facebook e Instagram. Se reemplazan por las reales cuando conectes Meta (<code>META_ACCESS_TOKEN</code> y <code>META_AD_ACCOUNT_ID</code> en Render).</p>
       )}
       {error && <p className="err">Meta respondió: {error}</p>}
       {lista.length > 0 && (

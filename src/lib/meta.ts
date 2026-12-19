@@ -2,7 +2,10 @@ import "server-only";
 import { demoActivo, DEMO_CAMPANAS } from "./demo";
 
 const V = process.env.META_API_VERSION || "v21.0";
-export const metaConfigurado = () => demoActivo() || !!(process.env.META_ACCESS_TOKEN && process.env.META_AD_ACCOUNT_ID);
+const metaReal = () => !!(process.env.META_ACCESS_TOKEN && process.env.META_AD_ACCOUNT_ID);
+// Mientras Meta no esté conectado (o en modo demo) se muestran anuncios de ejemplo.
+export const usarEjemplo = () => demoActivo() || !metaReal();
+export const metaConfigurado = () => true;
 
 async function graph<T>(ruta: string, params: Record<string, string> = {}, post = false): Promise<T> {
   const url = new URL(`https://graph.facebook.com/${V}/${ruta}`);
@@ -29,7 +32,7 @@ const CAMPOS = "spend,impressions,reach,clicks,ctr,cpc,actions";
 
 const demoEstado = new Map<string, string>();
 export async function resumenCuenta(rango = "last_30d") {
-  if (demoActivo()) {
+  if (usarEjemplo()) {
     const t = DEMO_CAMPANAS.reduce((a, c) => ({
       gasto: a.gasto + c.metricas.gasto, impresiones: a.impresiones + c.metricas.impresiones, alcance: a.alcance + c.metricas.alcance,
       clics: a.clics + c.metricas.clics, mensajes: a.mensajes + c.metricas.mensajes, ctr: 0, cpc: 0 }), { gasto: 0, impresiones: 0, alcance: 0, clics: 0, mensajes: 0, ctr: 0, cpc: 0 });
@@ -41,7 +44,7 @@ export async function resumenCuenta(rango = "last_30d") {
 
 export type Campana = { id: string; nombre: string; estado: string; objetivo: string; metricas: Resumen };
 export async function campanas(rango = "last_30d"): Promise<Campana[]> {
-  if (demoActivo()) return DEMO_CAMPANAS.map((c) => ({ ...c, estado: demoEstado.get(c.id) ?? c.estado }));
+  if (usarEjemplo()) return DEMO_CAMPANAS.map((c) => ({ ...c, estado: demoEstado.get(c.id) ?? c.estado }));
   const [lista, ins] = await Promise.all([
     graph<{ data: { id: string; name: string; status: string; objective: string }[] }>(`${cuenta()}/campaigns`,
       { fields: "name,status,objective", limit: "50" }),
@@ -54,6 +57,6 @@ export async function campanas(rango = "last_30d"): Promise<Campana[]> {
 
 export async function cambiarEstadoCampana(id: string, estado: "ACTIVE" | "PAUSED") {
   if (!/^\d+$/.test(id)) throw new Error("id inválido");
-  if (demoActivo()) { demoEstado.set(id, estado); return; }
+  if (usarEjemplo()) { demoEstado.set(id, estado); return; }
   await graph(id, { status: estado }, true);
 }

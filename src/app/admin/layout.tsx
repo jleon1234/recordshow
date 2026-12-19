@@ -10,17 +10,19 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!(await usuarioActual())) redirect("/login");
   return (
     <div className="admin">
-      <header className="admin-nav">
+      <header className="admin-top">
         <span className="logo">Record<span>Show</span></span>
-        <nav>
-          <Link href="/admin">Resumen y Publicidad</Link>
-          <Link href="/admin/leads">Clientes (CRM)</Link>
-          <Link href="/" target="_blank">Ver web</Link>
+        <nav className="admin-tabs">
+          <Link href="/admin" className="ico" data-i="📣">Publicidad</Link>
+          <Link href="/admin/leads" className="ico" data-i="👥">Clientes</Link>
+          <Link href="/" target="_blank" className="ico" data-i="🌐">Ver web</Link>
         </nav>
         <form action={salir}><button className="btn btn-ghost">Salir</button></form>
       </header>
       <main className="admin-main">
-        {demoActivo() && <p className="aviso">Modo demo: clientes y anuncios de Facebook son datos de ejemplo.</p>}{children}</main>
+        {demoActivo() && <p className="aviso">Modo demo: clientes y anuncios de Facebook son datos de ejemplo.</p>}
+        {children}
+      </main>
     </div>
   );
 }
