@@ -10,6 +10,8 @@ export default function Cotizar() {
       `Hola ${CONFIG.agencia} 👋 Quiero cotizar un evento:\n\n` +
       `Nombre: ${d.nombre}\nEvento: ${d.evento}\nFecha: ${d.fecha}\nCiudad: ${d.ciudad}\n` +
       `Artista: ${d.artista || "Necesito recomendación"}\nDetalles: ${d.detalles || "-"}`;
+    // Guarda el lead en el CRM sin bloquear (así el navegador no frena la ventana de WhatsApp).
+    fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d), keepalive: true }).catch(() => {});
     window.open(waLink(msg), "_blank");
   }
 
@@ -19,6 +21,7 @@ export default function Cotizar() {
       <p className="section-sub">Llena los datos y te respondemos por WhatsApp.</p>
       <form className="form" onSubmit={enviar}>
         <input name="nombre" placeholder="Tu nombre" required />
+        <input name="telefono" type="tel" placeholder="Tu WhatsApp (ej. 0991234567)" />
         <select name="evento" required defaultValue="">
           <option value="" disabled>Tipo de evento</option>
           {["Boda", "Fiesta privada", "Corporativo", "Discoteca", "Serenata", "Fiesta de quince", "Otro"].map((o) => (
