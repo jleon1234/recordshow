@@ -1,5 +1,6 @@
 import { campanas, resumenCuenta, usarEjemplo } from "@/lib/meta";
 import { leadsParaPanel } from "@/lib/leads";
+import Link from "next/link";
 import { alternarCampana } from "./actions";
 
 const n = (v: number) => v.toLocaleString("es-EC");
@@ -36,11 +37,15 @@ export default async function Resumen() {
       {lista.length > 0 && (
         <div className="tabla">
           {lista.map((c) => (
-            <div key={c.id} className="fila">
-              <div>
-                <b>{c.nombre}</b> <small>{c.estado} · {c.objetivo}</small>
-                <p className="muted">{usd(c.metricas.gasto)} gastados · {n(c.metricas.impresiones)} impresiones · {n(c.metricas.clics)} clics · CTR {c.metricas.ctr.toFixed(2)}% · {c.metricas.mensajes} chats</p>
-              </div>
+            <div key={c.id} className="fila camp">
+              <Link href={`/admin/anuncios/${c.id}`} className="camp-link">
+                <span className="thumb" style={c.miniatura ? { backgroundImage: `url('${c.miniatura}')` } : undefined}>{c.tipo === "video" && <i>▶</i>}</span>
+                <div>
+                  <b>{c.nombre}</b> <small>{c.estado} · {c.objetivo}</small>
+                  <p className="muted">{usd(c.metricas.gasto)} gastados · {n(c.metricas.impresiones)} impresiones · {n(c.metricas.clics)} clics · CTR {c.metricas.ctr.toFixed(2)}% · {c.metricas.mensajes} chats</p>
+                  <small className="ver">Ver anuncio y detalle →</small>
+                </div>
+              </Link>
               {(c.estado === "ACTIVE" || c.estado === "PAUSED") && (
                 <form action={alternarCampana}>
                   <input type="hidden" name="id" value={c.id} /><input type="hidden" name="estado" value={c.estado} />
