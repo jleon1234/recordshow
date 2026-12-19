@@ -1,0 +1,182 @@
+[
+  {
+    "id": "genero-latino",
+    "nombre": "Grupo Género Latino",
+    "genero": "Tropical",
+    "bio": "Agrupación musical tropical ecuatoriana de cinco integrantes. Interpreta cumbia, salsa, tecnocumbia y ritmos populares en eventos y presentaciones en todo Ecuador.",
+    "precioDesde": 0,
+    "eventos": [
+      "Bodas",
+      "Fiestas privadas",
+      "Corporativos"
+    ],
+    "ciudades": [
+      "Loja y todo Ecuador"
+    ],
+    "formato": "Grupo de 5 integrantes",
+    "duracion": "Por confirmar",
+    "foto": "/artistas/genero_latino.jpeg",
+    "video": "https://www.youtube.com/embed/LJ_lyTfNJLc?si=FiqU7R7awSByTpHe",
+    "pendientes": [
+      "precioDesde",
+      "duracion"
+    ]
+  },
+  {
+    "id": "la-trampa",
+    "nombre": "Grupo La Trampa",
+    "genero": "Por confirmar",
+    "bio": "De Quito",
+    "precioDesde": 0,
+    "eventos": [
+      "Bodas",
+      "Fiestas privadas",
+      "Corporativos"
+    ],
+    "ciudades": [
+      "Loja"
+    ],
+    "formato": "Por confirmar",
+    "duracion": "Por confirmar",
+    "foto": "/artistas/la_trampa.jpg",
+    "video": "https://www.youtube.com/embed/NcAG78TDuCY?si=kQjeJb5_xHYmJa7U",
+    "pendientes": [
+      "genero",
+      "precioDesde",
+      "formato",
+      "duracion"
+    ]
+  },
+  {
+    "id": "internacionales-vallenato",
+    "nombre": "Los Internacionales del Vallenato",
+    "genero": "Vallenato",
+    "bio": "Originales de Colombia",
+    "precioDesde": 0,
+    "eventos": [
+      "Bodas",
+      "Fiestas privadas",
+      "Corporativos"
+    ],
+    "ciudades": [
+      "Loja"
+    ],
+    "formato": "Por confirmar",
+    "duracion": "Por confirmar",
+    "foto": "/artistas/internacionales_vallenato.jpeg",
+    "video": "",
+    "pendientes": [
+      "precioDesde",
+      "formato",
+      "duracion",
+      "video"
+    ]
+  },
+  {
+    "id": "singlar",
+    "nombre": "Singlar",
+    "genero": "Por confirmar",
+    "bio": "De Quito",
+    "precioDesde": 0,
+    "eventos": [
+      "Bodas",
+      "Fiestas privadas",
+      "Corporativos"
+    ],
+    "ciudades": [
+      "Loja"
+    ],
+    "formato": "Por confirmar",
+    "duracion": "Por confirmar",
+    "foto": "/artistas/singlar.jpeg",
+    "video": "",
+    "pendientes": [
+      "genero",
+      "precioDesde",
+      "formato",
+      "duracion",
+      "video"
+    ]
+  },
+  {
+    "id": "zandunga",
+    "nombre": "Orquesta Zandunga",
+    "genero": "Orquesta",
+    "bio": "Información próximamente.",
+    "precioDesde": 0,
+    "eventos": [
+      "Bodas",
+      "Fiestas privadas",
+      "Corporativos"
+    ],
+    "ciudades": [
+      "Loja"
+    ],
+    "formato": "Por confirmar",
+    "duracion": "Por confirmar",
+    "foto": "/artistas/sandunga.jpg",
+    "video": "",
+    "pendientes": [
+      "bio",
+      "precioDesde",
+      "formato",
+      "duracion",
+      "video"
+    ]
+  },
+  {
+    "id": "jorge-armando",
+    "nombre": "Jorge Armando",
+    "genero": "Por confirmar",
+    "bio": "Vocalista del grupo La Trampa",
+    "precioDesde": 0,
+    "eventos": [
+      "Bodas",
+      "Fiestas privadas",
+      "Corporativos"
+    ],
+    "ciudades": [
+      "Loja"
+    ],
+    "formato": "Por confirmar",
+    "duracion": "Por confirmar",
+    "foto": "",
+    "video": "",
+    "pendientes": [
+      "genero",
+      "precioDesde",
+      "formato",
+      "duracion",
+      "foto",
+      "video"
+    ]
+  },
+  {
+    "id": "leos",
+    "nombre": "Grupo Leos",
+    "genero": "Por confirmar",
+    "bio": "Información próximamente.",
+    "precioDesde": 0,
+    "eventos": [
+      "Bodas",
+      "Fiestas privadas",
+      "Corporativos"
+    ],
+    "ciudades": [
+      "Loja"
+    ],
+    "formato": "Por confirmar",
+    "duracion": "Por confirmar",
+    "foto": "",
+    "video": "",
+    "pendientes": [
+      "genero",
+      "bio",
+      "precioDesde",
+      "formato",
+      "duracion",
+      "foto",
+      "video"
+    ]
+  }
+]
